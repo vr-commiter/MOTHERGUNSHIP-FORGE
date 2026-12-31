@@ -1,0 +1,544 @@
+{
+  "schema_version": 1,
+  "project": {
+    "id": "MGSVR_TrueGear",
+    "mod_version": "1.4.10",
+    "effect_revision": "15"
+  },
+  "events": [
+    {
+      "name": "PlayerDamage",
+      "translation": "玩家受伤（有方向）",
+      "description": "以胸前为基准，按受击时的摄像机朝向和来袭高度调用 PlayAngle。",
+      "profile": "PlayerDamage",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "PlayerDamageUnknown",
+      "translation": "玩家受伤（无方向）",
+      "description": "无法确定来向时直接播放完整胸背振动和双侧短电刺激。",
+      "profile": "PlayerDamageUnknown",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "PlayerDeath",
+      "translation": "玩家死亡",
+      "description": "死亡时胸背从上往下分段减弱，起始双侧短电刺激。",
+      "profile": "PlayerDeath",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "PlayerHeal",
+      "translation": "玩家回血",
+      "description": "生命恢复时胸背振动向上移动。",
+      "profile": "PlayerHeal",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "PlayerDash",
+      "translation": "玩家冲刺",
+      "description": "冲刺时从下背向双肩依次短振。",
+      "profile": "PlayerDash",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "LeftHandInteract",
+      "translation": "左手拾取",
+      "description": "拾取时同侧肩前轻振，配合同侧短电刺激。",
+      "profile": "LeftHandInteract",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RightHandInteract",
+      "translation": "右手拾取",
+      "description": "拾取时同侧肩前轻振，配合同侧短电刺激。",
+      "profile": "LeftHandInteract",
+      "mirror": true,
+      "lock_template": true
+    },
+    {
+      "name": "LeftHandPistol",
+      "translation": "左手手枪射击",
+      "description": "肩前集中短振，配同侧短电刺激。",
+      "profile": "LeftHandPistol",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RightHandPistol",
+      "translation": "右手手枪射击",
+      "description": "肩前集中短振，配同侧短电刺激。",
+      "profile": "LeftHandPistol",
+      "mirror": true,
+      "lock_template": true
+    },
+    {
+      "name": "LeftHandRifle",
+      "translation": "左手步枪射击",
+      "description": "肩前与肩背同步冲击，配同侧短电刺激。",
+      "profile": "LeftHandRifle",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RightHandRifle",
+      "translation": "右手步枪射击",
+      "description": "肩前与肩背同步冲击，配同侧短电刺激。",
+      "profile": "LeftHandRifle",
+      "mirror": true,
+      "lock_template": true
+    },
+    {
+      "name": "LeftHandShotgun",
+      "translation": "左手霰弹枪射击",
+      "description": "肩部大范围冲击后向背部扩散，配同侧短电刺激。",
+      "profile": "LeftHandShotgun",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RightHandShotgun",
+      "translation": "右手霰弹枪射击",
+      "description": "肩部大范围冲击后向背部扩散，配同侧短电刺激。",
+      "profile": "LeftHandShotgun",
+      "mirror": true,
+      "lock_template": true
+    },
+    {
+      "name": "LeftHandMachineGun",
+      "translation": "左手机枪射击",
+      "description": "短促密集的肩背振动，配同侧短电刺激。",
+      "profile": "LeftHandMachineGun",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RightHandMachineGun",
+      "translation": "右手机枪射击",
+      "description": "短促密集的肩背振动，配同侧短电刺激。",
+      "profile": "LeftHandMachineGun",
+      "mirror": true,
+      "lock_template": true
+    },
+    {
+      "name": "LeftHandRailgun",
+      "translation": "左手轨道炮射击",
+      "description": "肩前集中冲击后沿背部下移，配同侧短电刺激。",
+      "profile": "LeftHandRailgun",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RightHandRailgun",
+      "translation": "右手轨道炮射击",
+      "description": "肩前集中冲击后沿背部下移，配同侧短电刺激。",
+      "profile": "LeftHandRailgun",
+      "mirror": true,
+      "lock_template": true
+    },
+    {
+      "name": "LeftHandLauncher",
+      "translation": "左手发射器射击",
+      "description": "肩背重振后逐段减弱，配同侧短电刺激。",
+      "profile": "LeftHandLauncher",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RightHandLauncher",
+      "translation": "右手发射器射击",
+      "description": "肩背重振后逐段减弱，配同侧短电刺激。",
+      "profile": "LeftHandLauncher",
+      "mirror": true,
+      "lock_template": true
+    },
+    {
+      "name": "LeftHandEnergy",
+      "translation": "左手能量类射击",
+      "description": "从胸前向同侧肩部传递，配同侧短电刺激。",
+      "profile": "LeftHandEnergy",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RightHandEnergy",
+      "translation": "右手能量类射击",
+      "description": "从胸前向同侧肩部传递，配同侧短电刺激。",
+      "profile": "LeftHandEnergy",
+      "mirror": true,
+      "lock_template": true
+    },
+    {
+      "name": "LeftHandSpray",
+      "translation": "左手喷射类射击",
+      "description": "肩部轻柔连续短振，配同侧短电刺激。",
+      "profile": "LeftHandSpray",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RightHandSpray",
+      "translation": "右手喷射类射击",
+      "description": "肩部轻柔连续短振，配同侧短电刺激。",
+      "profile": "LeftHandSpray",
+      "mirror": true,
+      "lock_template": true
+    },
+    {
+      "name": "LeftHandPulse",
+      "translation": "左手通用射击",
+      "description": "无法确定射击类别时，使用对应手的通用反馈。",
+      "profile": "LeftHandPulse",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RightHandPulse",
+      "translation": "右手通用射击",
+      "description": "无法确定射击类别时，使用对应手的通用反馈。",
+      "profile": "LeftHandPulse",
+      "mirror": true,
+      "lock_template": true
+    },
+    {
+      "name": "ArmorHit",
+      "translation": "护甲受击（有方向）",
+      "description": "护甲减少但未破甲时，按来袭方向和高度旋转胸前振动点位。",
+      "profile": "ArmorHit",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "ArmorHitUnknown",
+      "translation": "护甲受击（无方向）",
+      "description": "护甲减少但未破甲且来向不明时，直接播放完整胸背振动。",
+      "profile": "ArmorHitUnknown",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "ArmorBreak",
+      "translation": "护甲破碎",
+      "description": "胸背中部重振后向两侧散开，腰侧补一拍。",
+      "profile": "ArmorBreak",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "ArmorGain",
+      "translation": "获得护甲",
+      "description": "两侧向胸背中心合拢。",
+      "profile": "ArmorGain",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "MaxHealthGain",
+      "translation": "生命上限提升",
+      "description": "从胸口向肩部展开，胸背中心再振一次。",
+      "profile": "MaxHealthGain",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "PlayerDown",
+      "translation": "玩家倒地",
+      "description": "背部向下重振，腰部再振一次。",
+      "profile": "PlayerDown",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "PlayerRevive",
+      "translation": "玩家复起",
+      "description": "胸背从腰部逐段上升，双肩短振收尾。",
+      "profile": "PlayerRevive",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "LeftHandPartChanged",
+      "translation": "左手部件变更",
+      "description": "同侧肩前两拍，第二拍配同侧短电刺激。",
+      "profile": "LeftHandPartChanged",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RightHandPartChanged",
+      "translation": "右手部件变更",
+      "description": "同侧肩前两拍，第二拍配同侧短电刺激。",
+      "profile": "LeftHandPartChanged",
+      "mirror": true,
+      "lock_template": true
+    },
+    {
+      "name": "LeftHandUpgradeMode",
+      "translation": "左手升级模式",
+      "description": "同侧肩前振动向上移动，配同侧轻电刺激。",
+      "profile": "LeftHandUpgradeMode",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RightHandUpgradeMode",
+      "translation": "右手升级模式",
+      "description": "同侧肩前振动向上移动，配同侧轻电刺激。",
+      "profile": "LeftHandUpgradeMode",
+      "mirror": true,
+      "lock_template": true
+    },
+    {
+      "name": "LeftHandUpgrade",
+      "translation": "左手升级成功",
+      "description": "向肩部上移并在肩后确认，配同侧短电刺激。",
+      "profile": "LeftHandUpgrade",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RightHandUpgrade",
+      "translation": "右手升级成功",
+      "description": "向肩部上移并在肩后确认，配同侧短电刺激。",
+      "profile": "LeftHandUpgrade",
+      "mirror": true,
+      "lock_template": true
+    },
+    {
+      "name": "LeftHandMelee",
+      "translation": "左手出拳波或近战命中",
+      "description": "同侧肩前重振后向肩后传递，配同侧短电刺激。",
+      "profile": "LeftHandMelee",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RightHandMelee",
+      "translation": "右手出拳波或近战命中",
+      "description": "同侧肩前重振后向肩后传递，配同侧短电刺激。",
+      "profile": "LeftHandMelee",
+      "mirror": true,
+      "lock_template": true
+    },
+    {
+      "name": "LeftHandEnergyEmpty",
+      "translation": "左手能量耗尽",
+      "description": "同侧肩部两次间断轻振，第二拍向下减弱。",
+      "profile": "LeftHandEnergyEmpty",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RightHandEnergyEmpty",
+      "translation": "右手能量耗尽",
+      "description": "同侧肩部两次间断轻振，第二拍向下减弱。",
+      "profile": "LeftHandEnergyEmpty",
+      "mirror": true,
+      "lock_template": true
+    },
+    {
+      "name": "LeftHandMagnet",
+      "translation": "左手磁吸",
+      "description": "同侧由外向内短振，配同侧轻电刺激。",
+      "profile": "LeftHandMagnet",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RightHandMagnet",
+      "translation": "右手磁吸",
+      "description": "同侧由外向内短振，配同侧轻电刺激。",
+      "profile": "LeftHandMagnet",
+      "mirror": true,
+      "lock_template": true
+    },
+    {
+      "name": "MoneyGain",
+      "translation": "获得货币",
+      "description": "腰前中央振动一拍。",
+      "profile": "MoneyGain",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "ExperienceGain",
+      "translation": "获得经验",
+      "description": "背部中心振动一拍。",
+      "profile": "ExperienceGain",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RankUp",
+      "translation": "等级提升",
+      "description": "从腰部沿背部上行，双肩和胸口先后确认。",
+      "profile": "RankUp",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "UpgradeChargeGain",
+      "translation": "获得升级充能",
+      "description": "背部中心向双肩分开。",
+      "profile": "UpgradeChargeGain",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RoomCleared",
+      "translation": "房间清理完成",
+      "description": "胸背中心两拍，第二拍向两侧展开。",
+      "profile": "RoomCleared",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RoomReward",
+      "translation": "房间奖励",
+      "description": "腰前向胸口上移，中央短振确认。",
+      "profile": "RoomReward",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RoomTravel",
+      "translation": "房间切换",
+      "description": "由背部经身体两侧向胸前移动。",
+      "profile": "RoomTravel",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "MissionVictory",
+      "translation": "任务胜利",
+      "description": "胸背向上展开，双肩连振后胸背同步收尾。",
+      "profile": "MissionVictory",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "PlayerStomp",
+      "translation": "玩家踩地",
+      "description": "腰部重振后沿胸背向上衰减。",
+      "profile": "PlayerStomp",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "PowerUp",
+      "translation": "限时增益开始",
+      "description": "从身体两侧向双肩上移，肩部再振一次。",
+      "profile": "PowerUp",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "LeftHandShieldHit",
+      "translation": "左手盾牌格挡",
+      "description": "同侧肩部短促冲击后向胸背外缘传递，配同侧短电刺激。",
+      "profile": "LeftHandShieldHit",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "RightHandShieldHit",
+      "translation": "右手盾牌格挡",
+      "description": "同侧肩部短促冲击后向胸背外缘传递，配同侧短电刺激。",
+      "profile": "LeftHandShieldHit",
+      "mirror": true,
+      "lock_template": true
+    },
+    {
+      "name": "Purchase",
+      "translation": "商店购买成功",
+      "description": "腰前向两侧展开，中央短振确认。",
+      "profile": "Purchase",
+      "mirror": false,
+      "lock_template": true
+    },
+    {
+      "name": "DangerWave",
+      "translation": "危险房波次倒计时开始",
+      "description": "背部上方两次短振，第二拍扩展到双肩。",
+      "profile": "DangerWave",
+      "mirror": false,
+      "lock_template": true
+    }
+  ],
+  "mirror_pairs": [
+    [
+      "LeftHandInteract",
+      "RightHandInteract"
+    ],
+    [
+      "LeftHandPulse",
+      "RightHandPulse"
+    ],
+    [
+      "LeftHandPartChanged",
+      "RightHandPartChanged"
+    ],
+    [
+      "LeftHandUpgradeMode",
+      "RightHandUpgradeMode"
+    ],
+    [
+      "LeftHandUpgrade",
+      "RightHandUpgrade"
+    ],
+    [
+      "LeftHandMelee",
+      "RightHandMelee"
+    ],
+    [
+      "LeftHandEnergyEmpty",
+      "RightHandEnergyEmpty"
+    ],
+    [
+      "LeftHandMagnet",
+      "RightHandMagnet"
+    ],
+    [
+      "LeftHandShieldHit",
+      "RightHandShieldHit"
+    ],
+    [
+      "LeftHandPistol",
+      "RightHandPistol"
+    ],
+    [
+      "LeftHandRifle",
+      "RightHandRifle"
+    ],
+    [
+      "LeftHandShotgun",
+      "RightHandShotgun"
+    ],
+    [
+      "LeftHandMachineGun",
+      "RightHandMachineGun"
+    ],
+    [
+      "LeftHandRailgun",
+      "RightHandRailgun"
+    ],
+    [
+      "LeftHandLauncher",
+      "RightHandLauncher"
+    ],
+    [
+      "LeftHandEnergy",
+      "RightHandEnergy"
+    ],
+    [
+      "LeftHandSpray",
+      "RightHandSpray"
+    ]
+  ]
+}
